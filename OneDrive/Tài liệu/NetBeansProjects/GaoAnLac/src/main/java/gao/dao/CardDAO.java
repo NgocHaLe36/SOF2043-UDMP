@@ -2,17 +2,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package gao.dao.impl;
+package gao.dao;
 
-import gao.entity.Gao;
-import gao.entity.LoaiGao;
-import java.util.List;
+import gao.dao.*;
+import gao.entity.Card;
+import gao.entity.HoaDon;
 
 /**
  *
  * @author lengh
  */
-public interface LoaiGaoDAO extends CrudDAO<LoaiGao, String>{
-    public List<Gao> findByLoaiId(String maLoai);
+public interface CardDAO extends CrudDAO<Card, Integer> {
+
+    public void deleteById(String id);
+
+    public Card findById(String id);
 
 }

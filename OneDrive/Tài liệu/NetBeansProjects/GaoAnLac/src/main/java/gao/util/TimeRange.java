@@ -16,8 +16,8 @@ import lombok.Data;
 
 public class TimeRange {
 
-    private Date begin = new Date();
-    private Date end = new Date();
+    private Date Begin = new Date();
+    private Date End = new Date();
 
     private TimeRange(LocalDate begin, LocalDate end) {
         this(java.sql.Date.valueOf(begin), java.sql.Date.valueOf(end));

@@ -2,14 +2,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package gao.dao.impl;
+package gao.ui.manager;
 
-import gao.entity.Users;
+import gao.entity.DonHang;
 
 /**
  *
  * @author lengh
  */
-public interface UserDAO extends CrudDAO<Users, String>{
+public interface DonHangController extends CrudController<DonHang>{
     
 }

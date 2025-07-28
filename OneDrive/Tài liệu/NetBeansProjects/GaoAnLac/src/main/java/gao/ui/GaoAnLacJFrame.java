@@ -4,36 +4,96 @@
  */
 package gao.ui;
 
+import javax.swing.JPanel;
 import gao.util.XAuth;
 import gao.util.XIcon;
-import javax.swing.JPanel;
-
+import javax.swing.JFrame;
 /**
  *
  * @author lengh
  */
 public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacController {
-
+    private JPanel loadingOverlay;
     /**
-     * Creates new form GaoAnLacJFrame
+     * Creates new form GAL
      */
     public GaoAnLacJFrame() {
         initComponents();
         init();
-        setTitle("Gạo An Lạc");
+        setupLoadingOverlay();
+    }
+       private void setupLoadingOverlay() {
+        loadingOverlay = new JPanel() {
+            @Override
+            public boolean isOpaque() { return false; }
+        };
+        loadingOverlay.setLayout(new java.awt.GridBagLayout());
+        loadingOverlay.setBackground(new java.awt.Color(0,0,0,80)); // semi-transparent
+        loadingOverlay.setVisible(false);
+
+        // Block mouse/keyboard events when visible
+        loadingOverlay.addMouseListener(new java.awt.event.MouseAdapter() {});
+        loadingOverlay.addKeyListener(new java.awt.event.KeyAdapter() {});
+
+        // Use JProgressBar as spinner
+        javax.swing.JProgressBar progressBar = new javax.swing.JProgressBar();
+        progressBar.setIndeterminate(true);
+        progressBar.setPreferredSize(new java.awt.Dimension(80, 20));
+        progressBar.setOpaque(false);
+        progressBar.setBorderPainted(false);
+        loadingOverlay.add(progressBar, new java.awt.GridBagConstraints());
+
+        // Set as GlassPane
+        setGlassPane(loadingOverlay);
+    }
+
+    public void showLoadingOverlay() {
+        loadingOverlay.setVisible(true);
+        getGlassPane().setVisible(true);
+        getGlassPane().repaint();
+    }
+
+    public void hideLoadingOverlay() {
+        loadingOverlay.setVisible(false);
+        getGlassPane().setVisible(false);
+    }
+
+//     (setupSidebarLayout removed, revert to NetBeans form layout)
+
+    @Override
+    public void showLoginJDialog(JFrame frame) {
+        LoginJDialog loginDialog = new LoginJDialog(frame, true);
+        loginDialog.setLocationRelativeTo(null);
+        loginDialog.setVisible(true);
+        
+        if (!loginDialog.isLogin) {
+            XAuth.user = null;
+            this.dispose();
+            return;
+        }
     }
 
     @Override
     public void init() {
+//        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setIconImage(XIcon.getIcon("logo1.png").getImage());
         this.setLocationRelativeTo(null);
         this.showWelcomeJDialog(this);
         this.showLoginJDialog(this);
+        
+        if (XAuth.user == null) {
+            this.dispose();
+            return;
+        }
+        
+        this.setVisible(true);
+        
         JPanel pnlManager = new JPanel();
-//        XIcon.setIcon(lblPhoto, "photos/" + XAuth.user.getPhoto());
-        lblFullname.setText(XAuth.user.getFullname());
-        if (!XAuth.user.isManager()) {
-            pnlCenter.remove(pnlManager);
+        if (XAuth.user != null) {
+            lblFullname.setText(XAuth.user.getFullname());
+            if (!XAuth.user.isManager()) {
+                pnlCenter.remove(pnlManager);
+            }
         }
     }
 
@@ -46,148 +106,340 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlLeft = new javax.swing.JPanel();
+        pnlLeftCenter = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
         lblPhoto = new javax.swing.JLabel();
         lblFullname = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        pnlLeftBottom = new javax.swing.JPanel();
         jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton4 = new javax.swing.JButton();
-        jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        jButton17 = new javax.swing.JButton();
         jButton7 = new javax.swing.JButton();
+        jButton5 = new javax.swing.JButton();
+        jButton18 = new javax.swing.JButton();
+        pnlCenter = new javax.swing.JPanel();
+        pnlManager = new javax.swing.JPanel();
+        pnlCenterBottom = new javax.swing.JPanel();
         jButton9 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+        jButton15 = new javax.swing.JButton();
+        jButton10 = new javax.swing.JButton();
+        jButton13 = new javax.swing.JButton();
+        jButton12 = new javax.swing.JButton();
+        jButton8 = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
-        pnlCenter = new javax.swing.JLabel();
-        jButton16 = new javax.swing.JButton();
+        jButton14 = new javax.swing.JButton();
+        pnlBackground = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblPhoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/logo1.png"))); // NOI18N
-        lblPhoto.setText("jLabel1");
+        pnlLeft.setBackground(new java.awt.Color(255, 153, 102));
+        pnlLeft.setLayout(new java.awt.BorderLayout(1, 1));
 
-        lblFullname.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblFullname.setForeground(new java.awt.Color(255, 153, 153));
+        pnlLeftCenter.setBackground(new java.awt.Color(255, 248, 228));
+        pnlLeftCenter.setLayout(new java.awt.BorderLayout());
 
-        jButton1.setText("BÁN GẠO");
+        jPanel1.setBackground(new java.awt.Color(255, 248, 228));
+        jPanel1.setOpaque(false);
 
-        jButton2.setText("LOẠI GẠO ");
+        lblPhoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPhoto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/trump-small.png"))); // NOI18N
+        lblPhoto.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 51, 51), 1, true));
 
-        jButton3.setText("DOANH THU");
+        lblFullname.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
+        lblFullname.setForeground(new java.awt.Color(255, 51, 0));
+        lblFullname.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
-        jButton4.setText("LỊCH SỬ");
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(71, 71, 71)
+                        .addComponent(lblPhoto, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(55, 55, 55)
+                        .addComponent(lblFullname, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(71, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(lblPhoto)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblFullname, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(82, Short.MAX_VALUE))
+        );
 
-        jButton5.setText("HÓA ĐƠN");
+        pnlLeftCenter.add(jPanel1, java.awt.BorderLayout.CENTER);
 
-        jButton6.setText("ĐỔI MẬT KHẨU");
-        jButton6.addActionListener(new java.awt.event.ActionListener() {
+        pnlLeft.add(pnlLeftCenter, java.awt.BorderLayout.CENTER);
+
+        pnlLeftBottom.setBackground(new java.awt.Color(255, 248, 228));
+        pnlLeftBottom.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        pnlLeftBottom.setPreferredSize(new java.awt.Dimension(310, 150));
+        pnlLeftBottom.setLayout(new java.awt.GridLayout(0, 2, 5, 5));
+
+        jButton2.setBackground(new java.awt.Color(204, 204, 204));
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/up.png"))); // NOI18N
+        jButton2.setText("BÁN GẠO");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton6ActionPerformed(evt);
+                jButton2ActionPerformed(evt);
             }
         });
+        pnlLeftBottom.add(jButton2);
 
-        jButton7.setText("NHÂN VIÊN ");
+        jButton17.setBackground(new java.awt.Color(204, 204, 204));
+        jButton17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/checklist.png"))); // NOI18N
+        jButton17.setText("ĐƠN HÀNG");
+        jButton17.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton17ActionPerformed(evt);
+            }
+        });
+        pnlLeftBottom.add(jButton17);
+
+        jButton7.setBackground(new java.awt.Color(204, 204, 204));
+        jButton7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/padlock.png"))); // NOI18N
+        jButton7.setText("ĐỔI MẬT KHẨU");
         jButton7.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton7ActionPerformed(evt);
             }
         });
+        pnlLeftBottom.add(jButton7);
 
+        jButton5.setBackground(new java.awt.Color(204, 204, 204));
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/history.png"))); // NOI18N
+        jButton5.setText("LỊCH SỬ");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        pnlLeftBottom.add(jButton5);
+
+        jButton18.setBackground(new java.awt.Color(204, 204, 204));
+        jButton18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/cancel.png"))); // NOI18N
+        jButton18.setText("KẾT THÚC");
+        pnlLeftBottom.add(jButton18);
+
+        pnlLeft.add(pnlLeftBottom, java.awt.BorderLayout.PAGE_END);
+
+        pnlCenter.setLayout(new javax.swing.OverlayLayout(pnlCenter));
+
+        pnlManager.setOpaque(false);
+        pnlManager.setLayout(new java.awt.BorderLayout());
+
+        pnlCenterBottom.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        pnlCenterBottom.setOpaque(false);
+        pnlCenterBottom.setPreferredSize(new java.awt.Dimension(693, 150));
+        pnlCenterBottom.setLayout(new java.awt.GridLayout(0, 3, 5, 5));
+
+        jButton9.setBackground(new java.awt.Color(204, 204, 204));
+        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/rice.png"))); // NOI18N
         jButton9.setText("GẠO");
+        jButton9.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton9ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton9);
 
-        jButton11.setText("CHI TIẾT HÓA ĐƠN");
+        jButton3.setBackground(new java.awt.Color(204, 204, 204));
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/wheat-sack.png"))); // NOI18N
+        jButton3.setText("LOẠI GẠO ");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton3);
 
-        pnlCenter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/GAOANLAC.png"))); // NOI18N
+        jButton15.setBackground(new java.awt.Color(204, 204, 204));
+        jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/service.png"))); // NOI18N
+        jButton15.setText("KHÁCH HÀNG");
+        jButton15.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton15ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton15);
 
-        jButton16.setText("KẾT THÚC");
+        jButton10.setBackground(new java.awt.Color(204, 204, 204));
+        jButton10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/revenue.png"))); // NOI18N
+        jButton10.setText("DOANH THU");
+        jButton10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton10ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton10);
+
+        jButton13.setBackground(new java.awt.Color(204, 204, 204));
+        jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/receipt.png"))); // NOI18N
+        jButton13.setText("PHIẾU NHẬP HÀNG");
+        jButton13.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton13ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton13);
+
+        jButton12.setBackground(new java.awt.Color(204, 204, 204));
+        jButton12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/identification-card.png"))); // NOI18N
+        jButton12.setText("THẺ ĐỊNH DANH");
+        jButton12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton12ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton12);
+
+        jButton8.setBackground(new java.awt.Color(204, 204, 204));
+        jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/bill.png"))); // NOI18N
+        jButton8.setText("PHIẾU BÁN HÀNG");
+        jButton8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton8ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton8);
+
+        jButton11.setBackground(new java.awt.Color(204, 204, 204));
+        jButton11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/user.png"))); // NOI18N
+        jButton11.setText("NGƯỜI SỬ DỤNG");
+        jButton11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton11ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton11);
+
+        jButton14.setBackground(new java.awt.Color(204, 204, 204));
+        jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/supplier.png"))); // NOI18N
+        jButton14.setText("NHÀ CUNG CẤP");
+        jButton14.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton14ActionPerformed(evt);
+            }
+        });
+        pnlCenterBottom.add(jButton14);
+
+        pnlManager.add(pnlCenterBottom, java.awt.BorderLayout.PAGE_END);
+
+        pnlCenter.add(pnlManager);
+
+        pnlBackground.setLayout(new java.awt.GridLayout(1, 0));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/banner.png"))); // NOI18N
+        pnlBackground.add(jLabel1);
+
+        pnlCenter.add(pnlBackground);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(33, 33, 33)
-                                .addComponent(lblPhoto, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(111, 111, 111))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addContainerGap()
-                                .addComponent(lblFullname, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(57, 57, 57)))
-                        .addComponent(pnlCenter, javax.swing.GroupLayout.PREFERRED_SIZE, 420, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(77, 77, 77)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(26, 26, 26)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(32, 32, 32)
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(28, Short.MAX_VALUE))
+            .addGap(0, 1131, Short.MAX_VALUE)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(pnlLeft, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, 0)
+                    .addComponent(pnlCenter, javax.swing.GroupLayout.PREFERRED_SIZE, 781, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlCenter, javax.swing.GroupLayout.PREFERRED_SIZE, 244, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblPhoto)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblFullname, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(37, 37, 37)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton16, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(21, Short.MAX_VALUE))
+            .addGap(0, 470, Short.MAX_VALUE)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(pnlLeft, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlCenter, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        //         TODO add your handling code here:
+        this.showHoaDonJDialog(this);
+        this.showSalesJDialog(this);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
-        this.showChangePasswordJDialog(this);
-    }//GEN-LAST:event_jButton6ActionPerformed
+        this.showLichSuJDialog(this);
+    }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         // TODO add your handling code here:
-        this.showUserManagerJDialog(this);
-
+        this.showChangePasswordJDialog(this);
     }//GEN-LAST:event_jButton7ActionPerformed
+
+    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+        // TODO add your handling code here:
+        this.showRiceManagerJDialog(this);
+    }//GEN-LAST:event_jButton9ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+        this.showLoaiGaoManagerJDialog(this);
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+        // TODO add your handling code here:
+        this.showKhachHangMannageJDialog(this);
+    }//GEN-LAST:event_jButton15ActionPerformed
+
+    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+        // TODO add your handling code here:
+        this.showDoanhThuMannageJDialog(this);
+    }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+        // TODO add your handling code here:
+        this.showPhieuNhapMannageJDialog(this);
+    }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+        // TODO add your handling code here:
+        this.showCardManagerJDialog(this);
+    }//GEN-LAST:event_jButton12ActionPerformed
+
+    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+        // TODO add your handling code here:
+        this.showHoaDonManagerJDialog(this);
+    }//GEN-LAST:event_jButton8ActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+        // TODO add your handling code here:
+        this.showUserManagerJDialog(this);
+    }//GEN-LAST:event_jButton11ActionPerformed
+
+    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+        // TODO add your handling code here:
+        this.showNhaCungCapJDialog(this);
+    }//GEN-LAST:event_jButton14ActionPerformed
+
+    private void jButton17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton17ActionPerformed
+        // TODO add your handling code here:
+        this.showDonHangManagerJDialog(this);
+    }//GEN-LAST:event_jButton17ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -203,25 +455,18 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
                 if ("Nimbus".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
-
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-
+            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-
+            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
-
+            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class
-                    .getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(GaoAnLacJFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
@@ -233,18 +478,30 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton16;
+    private javax.swing.JButton jButton12;
+    private javax.swing.JButton jButton13;
+    private javax.swing.JButton jButton14;
+    private javax.swing.JButton jButton15;
+    private javax.swing.JButton jButton17;
+    private javax.swing.JButton jButton18;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
-    private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
+    private javax.swing.JButton jButton8;
     private javax.swing.JButton jButton9;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblFullname;
     private javax.swing.JLabel lblPhoto;
-    private javax.swing.JLabel pnlCenter;
+    private javax.swing.JPanel pnlBackground;
+    private javax.swing.JPanel pnlCenter;
+    private javax.swing.JPanel pnlCenterBottom;
+    private javax.swing.JPanel pnlLeft;
+    private javax.swing.JPanel pnlLeftBottom;
+    private javax.swing.JPanel pnlLeftCenter;
+    private javax.swing.JPanel pnlManager;
     // End of variables declaration//GEN-END:variables
 }

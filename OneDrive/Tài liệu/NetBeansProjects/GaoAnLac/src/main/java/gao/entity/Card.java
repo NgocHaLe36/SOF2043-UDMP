@@ -9,10 +9,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 @Data
-public class NhanVien {
+public class Card {
+    private Integer id;
+    private int status;
 
-    private int maNV;
-    private String hoTen;
-    private boolean gioiTinh;
-    private String chucVu;
 }
