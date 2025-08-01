@@ -10,8 +10,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @Data
 public class ChiTietHoaDon {
-    private int maCT;
-    private int maHD;    
+    private long maCT;
+    private long maHD;    
     private int maGao;     
     private double donGia;  
     private double giamGia; 

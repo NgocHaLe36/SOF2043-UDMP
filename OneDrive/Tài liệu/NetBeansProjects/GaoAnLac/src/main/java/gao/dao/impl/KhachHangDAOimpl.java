@@ -9,7 +9,7 @@ import java.util.List;
 
 public class KhachHangDAOimpl implements KhachHangDAO {
 
-    private final String insertSql = "INSERT INTO KhachHang (HoTen, SoDT, DiaChi, Email, NgayDangKy) VALUES (?, ?, ?, ?, ?)";
+    private final String insertSql = "INSERT INTO KhachHang (MaKH,HoTen, SoDT, DiaChi, Email, NgayDangKy) VALUES (?,?, ?, ?, ?, ?)";
     private final String updateSql = "UPDATE KhachHang SET HoTen = ?, SoDT = ?, DiaChi = ?, Email = ?, NgayDangKy = ? WHERE MaKH = ?";
     private final String deleteSql = "DELETE FROM KhachHang WHERE MaKH = ?";
     private final String selectAllSql = "SELECT * FROM KhachHang";
@@ -19,6 +19,7 @@ public class KhachHangDAOimpl implements KhachHangDAO {
     @Override
     public KhachHang create(KhachHang entity) {
         Object[] args = {
+            entity.getMaKH(),
             entity.getHoTen(),
             entity.getSoDT(),
             entity.getDiaChi(),

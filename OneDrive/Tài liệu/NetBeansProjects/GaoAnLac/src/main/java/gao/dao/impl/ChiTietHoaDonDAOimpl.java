@@ -1,7 +1,7 @@
 package gao.dao.impl;
 
 import gao.entity.ChiTietHoaDon;
-import gao.dao.*;
+import gao.dao.ChiTietHoaDonDAO;
 import gao.util.XJdbc;
 import gao.util.XQuery;
 import java.util.List;
@@ -10,25 +10,26 @@ public class ChiTietHoaDonDAOimpl implements ChiTietHoaDonDAO {
 
     private final String createSql = "INSERT INTO ChiTietHoaDon (MaHD, MaGao, DonGia, GiamGia, SoLuong) VALUES (?, ?, ?, ?, ?)";
     private final String updateSql = "UPDATE ChiTietHoaDon SET DonGia=?, GiamGia=?, SoLuong=? WHERE MaHD=? AND MaGao=?";
-    private final String deleteSql = "DELETE FROM ChiTietHoaDon WHERE MaCT=?";
+    private final String deleteByIdSql = "DELETE FROM ChiTietHoaDon WHERE MaCT=?";
 
     private final String findAllSql = """
-    SELECT 
-        cthd.*, 
-        g.TenGao AS TenGao, 
-        (cthd.SoLuong * cthd.DonGia * (1 - 
-            CASE 
-                WHEN cthd.GiamGia > 1 THEN cthd.GiamGia / 100.0 
-                ELSE cthd.GiamGia 
-            END
-        )) AS ThanhTien 
-    FROM ChiTietHoaDon cthd 
-    JOIN Gao g ON g.MaGao = cthd.MaGao
-""";
+        SELECT 
+            cthd.*, 
+            g.TenGao AS TenGao, 
+            (cthd.SoLuong * cthd.DonGia * (1 - 
+                CASE 
+                    WHEN cthd.GiamGia > 1 THEN cthd.GiamGia / 100.0 
+                    ELSE cthd.GiamGia 
+                END
+            )) AS ThanhTien 
+        FROM ChiTietHoaDon cthd 
+        JOIN Gao g ON g.MaGao = cthd.MaGao
+    """;
+
+    private final String findByIdSql = findAllSql + " WHERE cthd.MaCT=?";
+    private final String findLastSql = findAllSql + " WHERE cthd.MaCT = (SELECT MAX(MaCT) FROM ChiTietHoaDon)";
     private final String findByHoaDonIdSql = findAllSql + " WHERE cthd.MaHD=?";
     private final String findByGaoIdSql = findAllSql + " WHERE cthd.MaGao=?";
-    private final String findByIdSql = findAllSql + " WHERE cthd.MaHD=? AND cthd.MaGao=?";
-    private final String findLastSql = findAllSql + " WHERE cthd.MaCT IN (SELECT MAX(MaCT) FROM ChiTietHoaDon)";
 
     @Override
     public ChiTietHoaDon create(ChiTietHoaDon entity) {
@@ -57,12 +58,7 @@ public class ChiTietHoaDonDAOimpl implements ChiTietHoaDonDAO {
 
     @Override
     public void deleteById(Long maCT) {
-        XJdbc.executeUpdate(deleteSql, maCT);
-    }
-
-    public void deleteByHoaDonVaGao(int maHD, int maGao) {
-        String sql = "DELETE FROM ChiTietHoaDon WHERE MaHD=? AND MaGao=?";
-        XJdbc.executeUpdate(sql, maHD, maGao);
+        XJdbc.executeUpdate(deleteByIdSql, maCT);
     }
 
     @Override
@@ -72,11 +68,7 @@ public class ChiTietHoaDonDAOimpl implements ChiTietHoaDonDAO {
 
     @Override
     public ChiTietHoaDon findById(Long id) {
-        throw new UnsupportedOperationException("ChiTietHoaDon cần 2 khóa (MaHD, MaGao) để tìm.");
-    }
-
-    public ChiTietHoaDon findById(int maHD, int maGao) {
-        return XQuery.getSingleBean(ChiTietHoaDon.class, findByIdSql, maHD, maGao);
+        return XQuery.getSingleBean(ChiTietHoaDon.class, findByIdSql, id);
     }
 
     @Override
@@ -85,12 +77,12 @@ public class ChiTietHoaDonDAOimpl implements ChiTietHoaDonDAO {
     }
 
     @Override
-    public List<ChiTietHoaDon> findByGaoId(int maGao) {
+    public List<ChiTietHoaDon> findByGaoId(String maGao) {
         return XQuery.getBeanList(ChiTietHoaDon.class, findByGaoIdSql, maGao);
     }
 
     @Override
     public ChiTietHoaDon findByUsername(Long username) {
-        throw new UnsupportedOperationException("ChiTietHoaDon không có Username.");
+        throw new UnsupportedOperationException("ChiTietHoaDon khong co Username.");
     }
 }

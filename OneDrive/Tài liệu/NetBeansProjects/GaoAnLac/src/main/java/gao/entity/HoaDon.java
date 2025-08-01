@@ -12,12 +12,13 @@ import lombok.NoArgsConstructor;
 @Data
 public class HoaDon {
 
-    private Integer cardId;
-    private Integer maHd;
+    private Long maHd;
     private String username;
     private Timestamp thoiGianVao;
     private Timestamp thoiGianRa;
     private Integer trangThai;
-
+ public enum Status {
+        Servicing, Completed, Canceled;
+    }
     public static final String DATE_PATTERN = "HH:mm:ss dd-MM-yyyy";
 }

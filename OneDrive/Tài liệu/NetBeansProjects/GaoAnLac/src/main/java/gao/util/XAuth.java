@@ -14,7 +14,7 @@ public class XAuth {
 
     public static Users user = Users.builder()
             .username("halnts02076")
-            .password("123")
+            .password("1234")
             .enabled(true)
             .manager(true)
             .fullname("Lê Ngọc Hà")

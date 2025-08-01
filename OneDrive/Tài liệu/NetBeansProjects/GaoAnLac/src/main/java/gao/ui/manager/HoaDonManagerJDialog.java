@@ -60,8 +60,7 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
             }
 
             txtNguoiTao.setText(b.getUsername());
-            txtTheSo.setText(String.valueOf(b.getCardId()));
-            // Set trạng thái
+//FF            // Set trạng thái
             rdoServicing.setSelected(b.getTrangThai() == 0);
             rdoCompleted.setSelected(b.getTrangThai() == 1);
             rdoCanceled.setSelected(b.getTrangThai() == 2);
@@ -128,8 +127,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
         jScrollPane2 = new javax.swing.JScrollPane();
         tblBills = new javax.swing.JTable();
         jLabel12 = new javax.swing.JLabel();
-        txtTheSo = new javax.swing.JTextField();
-        jLabel2 = new javax.swing.JLabel();
         btnMoveLast = new javax.swing.JButton();
         btnMoveFirst = new javax.swing.JButton();
         jPanel11 = new javax.swing.JPanel();
@@ -151,17 +148,17 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
 
         tblBillDetails.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Mã hóa đơn", "Thẻ số", "Thời điểm tạo ", "Thời điểm thanh toán ", "Trạng thái", "Email", ""
+                "Mã hóa đơn", "Thời điểm tạo ", "Thời điểm thanh toán ", "Trạng thái", "Email", ""
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -303,14 +300,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
 
         jLabel12.setText("Phiếu chi tiết ");
 
-        txtTheSo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtTheSoActionPerformed(evt);
-            }
-        });
-
-        jLabel2.setText("Thẻ số ");
-
         btnMoveLast.setBackground(new java.awt.Color(255, 255, 204));
         btnMoveLast.setText(">|");
         btnMoveLast.addActionListener(new java.awt.event.ActionListener() {
@@ -433,11 +422,7 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
                                     .addComponent(jLabel10)
                                     .addComponent(txtNguoiTao, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(txtThoiDiemThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel9)
-                                    .addComponent(txtTheSo, javax.swing.GroupLayout.PREFERRED_SIZE, 339, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(jPanel3Layout.createSequentialGroup()
-                                        .addGap(2, 2, 2)
-                                        .addComponent(jLabel2))))
+                                    .addComponent(jLabel9)))
                             .addComponent(jLabel12)
                             .addComponent(jScrollPane2)))
                     .addGroup(jPanel3Layout.createSequentialGroup()
@@ -460,34 +445,28 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
                 .addGap(15, 15, 15)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtMaPhieu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel10)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(txtNguoiTao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel9))
+                        .addComponent(jLabel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtThoiDiemTao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtThoiDiemThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel6)
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(rdoServicing)
-                            .addComponent(rdoCompleted)
-                            .addComponent(rdoCanceled)))
+                        .addComponent(txtMaPhieu, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
+                        .addComponent(jLabel10)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtTheSo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(txtNguoiTao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel9))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtThoiDiemTao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtThoiDiemThanhToan, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel6)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(rdoServicing)
+                    .addComponent(rdoCompleted)
+                    .addComponent(rdoCanceled))
                 .addGap(18, 18, 18)
                 .addComponent(jLabel12)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -537,10 +516,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
         // TODO add your handling code here:
         open();
     }//GEN-LAST:event_formWindowOpened
-
-    private void txtTheSoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTheSoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtTheSoActionPerformed
 
     private void btnCheckAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCheckAllActionPerformed
         // TODO add your handling code here:
@@ -657,7 +632,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
@@ -678,7 +652,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
     private javax.swing.JTextField txtEnd;
     private javax.swing.JTextField txtMaPhieu;
     private javax.swing.JTextField txtNguoiTao;
-    private javax.swing.JTextField txtTheSo;
     private javax.swing.JTextField txtThoiDiemTao;
     private javax.swing.JTextField txtThoiDiemThanhToan;
     // End of variables declaration//GEN-END:variables
@@ -800,7 +773,6 @@ public class HoaDonManagerJDialog extends JDialog implements HoaDonController {
                 String email = item.getUsername() + "@example.com";
                 model.addRow(new Object[]{
                     item.getMaHd(),
-                    item.getCardId(),
                     XDate.toString(item.getThoiGianVao(), "yyyy-MM-dd HH:mm:ss"),
                     XDate.toString(item.getThoiGianRa(), "yyyy-MM-dd HH:mm:ss"),
                     statusStr,

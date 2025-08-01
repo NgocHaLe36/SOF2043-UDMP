@@ -8,8 +8,8 @@ import java.util.List;
 
 public class GaoDAOimpl implements GaoDAO {
 
-    private final String createSql = "INSERT INTO Gao(TenGao, XuatXu, Gia, DonViTinh, SoLuongTon, MaLoai) " + "VALUES (?, ?, ?, ?, ?, ?)";
-    private final String updateSql = "UPDATE Gao SET TenGao=?, XuatXu=?, Gia=?, DonViTinh=?, SoLuongTon=?, MaLoai=? " + "WHERE MaGao=?";
+    private final String createSql = "INSERT INTO Gao(TenGao, XuatXu, Gia, DonViTinh, SoLuongTon, MaLoai,GiamGia) " + "VALUES (?, ?, ?, ?, ?, ?,?)";
+    private final String updateSql = "UPDATE Gao SET TenGao=?, XuatXu=?, Gia=?, DonViTinh=?, SoLuongTon=?, MaLoai=?, GiamGia " + "WHERE MaGao=?";
     private final String deleteByIdSql = "DELETE FROM Gao WHERE MaGao=?";
     private final String findAllSql = "SELECT * FROM Gao";
     private final String findByIdSql = findAllSql + " WHERE MaGao=?";
@@ -24,6 +24,7 @@ public class GaoDAOimpl implements GaoDAO {
             entity.getDonViTinh(),
             entity.getSoLuongTon(),
             entity.getMaLoai(),
+            entity.getGiamGia()
         };
         XJdbc.executeUpdate(createSql, values);
         return entity;
@@ -38,6 +39,7 @@ public class GaoDAOimpl implements GaoDAO {
             entity.getDonViTinh(),
             entity.getSoLuongTon(),
             entity.getMaLoai(),
+            entity.getGiamGia(),
             entity.getMaGao()
         };
         XJdbc.executeUpdate(updateSql, values);

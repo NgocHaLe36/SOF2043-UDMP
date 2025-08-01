@@ -62,13 +62,13 @@ public class LichSuJDialog extends javax.swing.JDialog implements LichSuControll
 
         tblBills.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Mã phiếu", "Thẻ số", "Thời điểm tạo phiếu ", "Thời điểm thanh toán ", "Trạng thái "
+                "Thẻ số", "Thời điểm tạo phiếu ", "Thời điểm thanh toán ", "Trạng thái "
             }
         ));
         jScrollPane1.setViewportView(tblBills);
@@ -241,7 +241,7 @@ public class LichSuJDialog extends javax.swing.JDialog implements LichSuControll
         bills.forEach(b -> {
             Object[] row = {
                 b.getMaHd(),
-                "Card #" + b.getCardId(),
+//                "Card #" + b.getCardId(),
                 XDate.format(b.getThoiGianVao(), "HH:mm:ss dd-MM-yyyy"),
                 XDate.format(b.getThoiGianRa(), "HH:mm:ss dd-MM-yyyy"),
                 statuses[b.getTrangThai()]

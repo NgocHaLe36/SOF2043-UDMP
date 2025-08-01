@@ -4,7 +4,6 @@
  */
 package gao.ui;
 
-import gao.ui.manager.CardsManagerJDialog;
 import gao.ui.manager.DoanhThuMannagerJDialog;
 import gao.ui.manager.DonHangManagerJDialog;
 import gao.ui.manager.HoaDonManagerJDialog;
@@ -48,10 +47,6 @@ public interface GaoAnLacController {
         this.showJDialog(new ChangePasswordJDialog(frame, true));
     }
 
-    default void showSalesJDialog(JFrame frame) {
-        this.showJDialog(new SalesJDialog(frame, true));
-    }
-
     default void showLichSuJDialog(JFrame frame) {
         this.showJDialog(new LichSuJDialog(frame, true));
     }
@@ -62,10 +57,6 @@ public interface GaoAnLacController {
 
     default void showLoaiGaoManagerJDialog(JFrame frame) {
         this.showJDialog(new LoaiGaoManagerJDialog(frame, true));
-    }
-
-    default void showCardManagerJDialog(JFrame frame) {
-        this.showJDialog(new CardsManagerJDialog(frame, true));
     }
 
     default void showHoaDonManagerJDialog(JFrame frame) {

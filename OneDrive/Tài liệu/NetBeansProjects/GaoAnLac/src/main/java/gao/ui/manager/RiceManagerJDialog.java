@@ -89,6 +89,8 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
         btnDelete1 = new javax.swing.JButton();
         btnUpdate1 = new javax.swing.JButton();
         btnClear1 = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        txtGiamGia = new javax.swing.JTextField();
 
         btnMovePrevious.setBackground(new java.awt.Color(255, 255, 204));
         btnMovePrevious.setText("<<");
@@ -195,17 +197,17 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
 
         tblRice.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Loại gạo ", "Mã gạo ", "Tên gạo ", "Xuất xứ", "Đơn giá", "Đơn vị tính ", "Số lượng tồn", "null"
+                "Loại gạo ", "Mã gạo ", "Tên gạo ", "Xuất xứ", "Đơn giá", "Đơn vị tính ", "Số lượng tồn", "Giảm giá", "null"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Boolean.class
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -409,6 +411,8 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
                 .addComponent(btnClear1, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
+        jLabel4.setText("Giảm giá");
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -432,35 +436,32 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
-                            .addComponent(cboLoaigao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel1)
+                            .addComponent(txtMagao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(60, 60, 60)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7)
+                            .addComponent(txtTengao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE))
                     .addGroup(jPanel3Layout.createSequentialGroup()
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1)
-                                    .addComponent(txtMagao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(60, 60, 60)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel7)
-                                    .addComponent(txtTengao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(txtDongia, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel9)
-                                    .addComponent(txtDonvitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(57, 57, 57)))
+                            .addComponent(jLabel3)
+                            .addComponent(txtDongia, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel4)
+                            .addComponent(txtGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel10)
-                            .addComponent(txtSoluong, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel8)
-                            .addComponent(txtXuatxu, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(36, 36, 36))))
+                            .addComponent(jLabel9)
+                            .addComponent(txtDonvitinh, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel5)
+                            .addComponent(cboLoaigao, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(57, 57, 57)))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10)
+                    .addComponent(txtSoluong, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel8)
+                    .addComponent(txtXuatxu, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(36, 36, 36))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -495,9 +496,15 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
                         .addGap(18, 18, 18)
                         .addComponent(txtSoluong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addComponent(jLabel5)
-                .addGap(18, 18, 18)
-                .addComponent(cboLoaigao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel5)
+                        .addGap(18, 18, 18)
+                        .addComponent(cboLoaigao, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addGap(18, 18, 18)
+                        .addComponent(txtGiamGia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(42, 42, 42)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnMoveFirst1)
@@ -527,8 +534,10 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
 
     private void tblRiceMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRiceMouseClicked
         // TODO add your handling code here:
-        if (evt.getClickCount() == 1) {
-            this.edit();
+        int row = tblRice.getSelectedRow();
+        if (row >= 0) {
+            Gao item = items.get(row);
+            this.setForm(item); // chỉ load lên form
         }
     }//GEN-LAST:event_tblRiceMouseClicked
 
@@ -705,6 +714,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -720,6 +730,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
     private javax.swing.JTable tblRice;
     private javax.swing.JTextField txtDongia;
     private javax.swing.JTextField txtDonvitinh;
+    private javax.swing.JTextField txtGiamGia;
     private javax.swing.JTextField txtMagao;
     private javax.swing.JTextField txtSoluong;
     private javax.swing.JTextField txtTengao;
@@ -730,7 +741,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
     private LoaiGaoDAO dao = new LoaiGaoDAOimpl();
     private List<Gao> items = new ArrayList<Gao>();
     private JFileChooser fileChooser = new JFileChooser();
-    private GaoDAO gaoDAO = new GaoDAOimpl(); 
+    private GaoDAO gaoDAO = new GaoDAOimpl();
 
     @Override
     public void fillCategories() {
@@ -762,20 +773,22 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
         DefaultTableModel model = (DefaultTableModel) tblRice.getModel();
         model.setRowCount(0);
         LoaiGao category = categories.get(tblCategories.getSelectedRow());
-        items = dao.findByLoaiId(category.getMaLoai()); // đúng cách
+        items = dao.findByLoaiId(category.getMaLoai());
         items.forEach(item -> {
             model.addRow(new Object[]{
                 category.getTenLoai(),
                 item.getMaGao(),
                 item.getTenGao(),
                 item.getXuatXu(),
-                item.getGia(),
+                String.format("%,.0f", item.getGia()), // format tiền
                 item.getDonViTinh(),
                 item.getSoLuongTon(),
+                // ❌ Sai: String.format("%.0f%%", item.getGiamGia() * 100),
+                // ✅ Đúng:
+                String.format("%.1f%%", item.getGiamGia()),
                 null
             });
         });
-//        this.clear();
     }
 
     @Override
@@ -794,6 +807,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
         txtDongia.setText(String.valueOf(entity.getGia()));
         txtDonvitinh.setText(entity.getDonViTinh());
         txtSoluong.setText(String.valueOf(entity.getSoLuongTon()));
+        txtGiamGia.setText(String.valueOf(entity.getGiamGia()));
 
         for (int i = 0; i < cboLoaigao.getItemCount(); i++) {
             String maLoaiTrongCombo = (String) cboLoaigao.getItemAt(i);
@@ -815,9 +829,20 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
         entity.setDonViTinh(txtDonvitinh.getText());
         entity.setSoLuongTon(Integer.parseInt(txtSoluong.getText()));
 
-        // LẤY ĐÚNG LoaiGao ĐANG ĐƯỢC CHỌN
         LoaiGao selected = (LoaiGao) cboLoaigao.getSelectedItem();
-        entity.setMaLoai(selected.getMaLoai()); // đảm bảo class Gao có trường này
+        entity.setMaLoai(selected.getMaLoai());
+
+        // ✅ Kiểm tra giá trị giamGia
+        String giamGiaStr = txtGiamGia.getText().trim();
+        double giamGia = 0.0;
+        if (!giamGiaStr.isEmpty()) {
+            giamGia = Double.parseDouble(giamGiaStr);
+            // Nếu người dùng nhập 10 thì hiểu là 10%
+            if (giamGia > 1) {
+                giamGia /= 100;
+            }
+        }
+        entity.setGiamGia(giamGia);
 
         return entity;
     }
@@ -889,6 +914,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
         txtDongia.setText("");
         txtDonvitinh.setText("");
         txtSoluong.setText("");
+        txtGiamGia.setText("");
         cboLoaigao.setSelectedIndex(0);
         tblRice.clearSelection();
     }
@@ -900,7 +926,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
 
     private void setCheckedAll(boolean checked) {
         for (int i = 0; i < tblRice.getRowCount(); i++) {
-            tblRice.setValueAt(checked, i, 7);
+            tblRice.setValueAt(checked, i, 8);
         }
     }
 
@@ -918,7 +944,7 @@ public class RiceManagerJDialog extends javax.swing.JDialog implements RiceContr
     public void deleteCheckedItems() {
         if (XDialog.confirm("Bạn thực sự muốn xóa các mục chọn?")) {
             for (int i = 0; i < tblRice.getRowCount(); i++) {
-                if ((Boolean) tblRice.getValueAt(i, 7)) {
+                if ((Boolean) tblRice.getValueAt(i, 8)) {
 //                    dao.deleteById(items.get(i).getMaGao().toString());
                 }
             }

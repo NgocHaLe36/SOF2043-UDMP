@@ -28,6 +28,6 @@ public class DonHang {
     private String diaChi;
     private Date ngayDat;
     private int maGao;
-    private String soLuong;
+    private int soLuong;
     private String trangThai;
 }

@@ -24,12 +24,15 @@ import lombok.Setter;
  */
 public class GaoJDialog extends javax.swing.JDialog implements GaoController {
 
-    private ChiTietHoaDon detail;
+    private ChiTietHoaDon cthd;
 
     public ChiTietHoaDon getBillDetail() {
-        return detail;
+        return cthd;
     }
 
+//    public void setHoaDon(HoaDon hoadon) {
+//        this.hoadon = hoadon;
+//    }
     /**
      * Creates new form GaoJDialog
      */
@@ -70,7 +73,7 @@ public class GaoJDialog extends javax.swing.JDialog implements GaoController {
                 {null, null, null, null}
             },
             new String [] {
-                "Mã", "Tên đồ uống", "Đơn giá", "Giảm giá"
+                "Mã", "Tên đồ uống", "Đơn giá", "GIảm giá"
             }
         ));
         tblDrinks.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -202,32 +205,27 @@ public class GaoJDialog extends javax.swing.JDialog implements GaoController {
     private javax.swing.JTable tblCategories;
     private javax.swing.JTable tblDrinks;
     // End of variables declaration//GEN-END:variables
-@Setter
-    HoaDon bill;
+   @Setter
+    HoaDon hoaDon;
 
     List<LoaiGao> loaiGaos = List.of();
     List<Gao> gaos = List.of();
-
-    GaoDAO gaoDao = new GaoDAOimpl();
 
     @Override
     public void open() {
         this.setLocationRelativeTo(null);
         this.fillLoaiGao();
         this.fillGao();
+        setTitle("Menu Gạo");
     }
 
     @Override
     public void fillLoaiGao() {
-        LoaiGaoDAO loaiGaoDAO = new LoaiGaoDAOimpl();
-        loaiGaos = loaiGaoDAO.findAll();
-
+        LoaiGaoDAO loaiDao = new LoaiGaoDAOimpl();
+        loaiGaos = loaiDao.findAll();
         DefaultTableModel model = (DefaultTableModel) tblCategories.getModel();
         model.setRowCount(0);
-        for (LoaiGao lg : loaiGaos) {
-            model.addRow(new Object[]{lg.getTenLoai()});
-        }
-
+        loaiGaos.forEach(loai -> model.addRow(new Object[]{loai.getTenLoai()}));
         if (!loaiGaos.isEmpty()) {
             tblCategories.setRowSelectionInterval(0, 0);
         }
@@ -235,20 +233,22 @@ public class GaoJDialog extends javax.swing.JDialog implements GaoController {
 
     @Override
     public void fillGao() {
-        LoaiGao loai = loaiGaos.get(tblCategories.getSelectedRow());
+        if (loaiGaos.isEmpty()) {
+            return;
+        }
+        LoaiGao selectedLoai = loaiGaos.get(tblCategories.getSelectedRow());
 
         GaoDAO gaoDao = new GaoDAOimpl();
-        gaos = gaoDao.findByLoaiId(loai.getMaLoai());
+        gaos = gaoDao.findByLoaiId(selectedLoai.getMaLoai());
 
-        DefaultTableModel model = (DefaultTableModel) tblDrinks.getModel(); // tblDrinks = bảng hiển thị gạo
+        DefaultTableModel model = (DefaultTableModel) tblDrinks.getModel();
         model.setRowCount(0);
-
         gaos.forEach(g -> {
             Object[] row = {
                 g.getMaGao(),
                 g.getTenGao(),
-                String.format("%,.0f", g.getGia()),
-                String.format("%.0f%%", g.getGiamGia())
+                String.format("%,.0fđ", g.getGia()),
+                String.format("%.1f%%", g.getGiamGia()) // giữ nguyên số giảm giá
             };
             model.addRow(row);
         });
@@ -256,40 +256,27 @@ public class GaoJDialog extends javax.swing.JDialog implements GaoController {
 
     @Override
     public void addGaoToHoaDon() {
-        int row = tblDrinks.getSelectedRow();
-        if (row == -1) {
-            XDialog.alert("Vui lòng chọn sản phẩm gạo!");
+        if (hoaDon == null || hoaDon.getMaHd() == null) {
+            XDialog.alert("Vui lòng mở hóa đơn trước!");
             return;
         }
 
-        Gao gao = gaos.get(row);
-        String input = XDialog.prompt("Nhập số lượng:");
-        if (input == null || input.isBlank()) {
-            return;
-        }
+        Gao gao = gaos.get(tblDrinks.getSelectedRow());
+        String input = XDialog.prompt("Số lượng?");
+        if (input != null && !input.trim().isEmpty()) {
+            try {
+                int soLuong = Integer.parseInt(input.trim());
+                ChiTietHoaDon ct = new ChiTietHoaDon();
+                ct.setMaHD(hoaDon.getMaHd());
+                ct.setMaGao(gao.getMaGao());
+                ct.setDonGia(gao.getGia());
+                ct.setGiamGia(gao.getGiamGia());
+                ct.setSoLuong(soLuong);
 
-        try {
-            int soLuong = Integer.parseInt(input);
-            if (soLuong <= 0) {
-                throw new NumberFormatException();
+                new ChiTietHoaDonDAOimpl().create(ct);
+            } catch (NumberFormatException e) {
+                XDialog.alert("Số lượng không hợp lệ!");
             }
-
-            ChiTietHoaDon cthd = new ChiTietHoaDon();
-            cthd.setMaHD(bill.getMaHd());
-            cthd.setMaGao(gao.getMaGao());
-            cthd.setDonGia(gao.getGia());
-            cthd.setGiamGia(gao.getGiamGia());
-            cthd.setSoLuong(soLuong);
-
-            new ChiTietHoaDonDAOimpl().create(cthd);
-            XDialog.alert("Đã thêm vào hóa đơn!");
-        } catch (NumberFormatException e) {
-            XDialog.alert("Số lượng không hợp lệ!");
         }
-    }
-
-    @Override
-    public void setHoaDon(HoaDon hoadon) {
-        this.bill = hoadon;
     }
 }

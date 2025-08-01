@@ -21,6 +21,7 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
         initComponents();
         init();
         setupLoadingOverlay();
+        initRole();
     }
        private void setupLoadingOverlay() {
         loadingOverlay = new JPanel() {
@@ -96,6 +97,20 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
             }
         }
     }
+    private void initRole() {
+    boolean isManager = XAuth.user.isManager();
+    
+    // Chỉ quản lý mới thấy các chức năng sau
+    btnGao.setVisible(isManager);
+    btnNhaCungCap.setVisible(isManager);
+    btnDoanhThu.setVisible(isManager);
+    btnPhieuNhapHang.setVisible(isManager);
+    btnLoaiGao.setVisible(isManager);
+    btnKhachHang.setVisible(isManager);
+    btnNguoiSuDung.setVisible(isManager);
+    btnPhieuBanHang.setVisible(isManager);
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -120,15 +135,14 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
         pnlCenter = new javax.swing.JPanel();
         pnlManager = new javax.swing.JPanel();
         pnlCenterBottom = new javax.swing.JPanel();
-        jButton9 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jButton15 = new javax.swing.JButton();
-        jButton10 = new javax.swing.JButton();
-        jButton13 = new javax.swing.JButton();
-        jButton12 = new javax.swing.JButton();
-        jButton8 = new javax.swing.JButton();
-        jButton11 = new javax.swing.JButton();
-        jButton14 = new javax.swing.JButton();
+        btnGao = new javax.swing.JButton();
+        btnLoaiGao = new javax.swing.JButton();
+        btnKhachHang = new javax.swing.JButton();
+        btnDoanhThu = new javax.swing.JButton();
+        btnPhieuNhapHang = new javax.swing.JButton();
+        btnPhieuBanHang = new javax.swing.JButton();
+        btnNguoiSuDung = new javax.swing.JButton();
+        btnNhaCungCap = new javax.swing.JButton();
         pnlBackground = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
 
@@ -232,6 +246,11 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
         jButton18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/cancel.png"))); // NOI18N
         jButton18.setText("KẾT THÚC");
+        jButton18.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton18ActionPerformed(evt);
+            }
+        });
         pnlLeftBottom.add(jButton18);
 
         pnlLeft.add(pnlLeftBottom, java.awt.BorderLayout.PAGE_END);
@@ -246,95 +265,85 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
         pnlCenterBottom.setPreferredSize(new java.awt.Dimension(693, 150));
         pnlCenterBottom.setLayout(new java.awt.GridLayout(0, 3, 5, 5));
 
-        jButton9.setBackground(new java.awt.Color(204, 204, 204));
-        jButton9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/rice.png"))); // NOI18N
-        jButton9.setText("GẠO");
-        jButton9.addActionListener(new java.awt.event.ActionListener() {
+        btnGao.setBackground(new java.awt.Color(204, 204, 204));
+        btnGao.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/rice.png"))); // NOI18N
+        btnGao.setText("GẠO");
+        btnGao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton9ActionPerformed(evt);
+                btnGaoActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton9);
+        pnlCenterBottom.add(btnGao);
 
-        jButton3.setBackground(new java.awt.Color(204, 204, 204));
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/wheat-sack.png"))); // NOI18N
-        jButton3.setText("LOẠI GẠO ");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
+        btnLoaiGao.setBackground(new java.awt.Color(204, 204, 204));
+        btnLoaiGao.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/wheat-sack.png"))); // NOI18N
+        btnLoaiGao.setText("LOẠI GẠO ");
+        btnLoaiGao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
+                btnLoaiGaoActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton3);
+        pnlCenterBottom.add(btnLoaiGao);
 
-        jButton15.setBackground(new java.awt.Color(204, 204, 204));
-        jButton15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/service.png"))); // NOI18N
-        jButton15.setText("KHÁCH HÀNG");
-        jButton15.addActionListener(new java.awt.event.ActionListener() {
+        btnKhachHang.setBackground(new java.awt.Color(204, 204, 204));
+        btnKhachHang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/service.png"))); // NOI18N
+        btnKhachHang.setText("KHÁCH HÀNG");
+        btnKhachHang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton15ActionPerformed(evt);
+                btnKhachHangActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton15);
+        pnlCenterBottom.add(btnKhachHang);
 
-        jButton10.setBackground(new java.awt.Color(204, 204, 204));
-        jButton10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/revenue.png"))); // NOI18N
-        jButton10.setText("DOANH THU");
-        jButton10.addActionListener(new java.awt.event.ActionListener() {
+        btnDoanhThu.setBackground(new java.awt.Color(204, 204, 204));
+        btnDoanhThu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/revenue.png"))); // NOI18N
+        btnDoanhThu.setText("DOANH THU");
+        btnDoanhThu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton10ActionPerformed(evt);
+                btnDoanhThuActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton10);
+        pnlCenterBottom.add(btnDoanhThu);
 
-        jButton13.setBackground(new java.awt.Color(204, 204, 204));
-        jButton13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/receipt.png"))); // NOI18N
-        jButton13.setText("PHIẾU NHẬP HÀNG");
-        jButton13.addActionListener(new java.awt.event.ActionListener() {
+        btnPhieuNhapHang.setBackground(new java.awt.Color(204, 204, 204));
+        btnPhieuNhapHang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/receipt.png"))); // NOI18N
+        btnPhieuNhapHang.setText("PHIẾU NHẬP HÀNG");
+        btnPhieuNhapHang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton13ActionPerformed(evt);
+                btnPhieuNhapHangActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton13);
+        pnlCenterBottom.add(btnPhieuNhapHang);
 
-        jButton12.setBackground(new java.awt.Color(204, 204, 204));
-        jButton12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/identification-card.png"))); // NOI18N
-        jButton12.setText("THẺ ĐỊNH DANH");
-        jButton12.addActionListener(new java.awt.event.ActionListener() {
+        btnPhieuBanHang.setBackground(new java.awt.Color(204, 204, 204));
+        btnPhieuBanHang.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/bill.png"))); // NOI18N
+        btnPhieuBanHang.setText("PHIẾU BÁN HÀNG");
+        btnPhieuBanHang.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton12ActionPerformed(evt);
+                btnPhieuBanHangActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton12);
+        pnlCenterBottom.add(btnPhieuBanHang);
 
-        jButton8.setBackground(new java.awt.Color(204, 204, 204));
-        jButton8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/bill.png"))); // NOI18N
-        jButton8.setText("PHIẾU BÁN HÀNG");
-        jButton8.addActionListener(new java.awt.event.ActionListener() {
+        btnNguoiSuDung.setBackground(new java.awt.Color(204, 204, 204));
+        btnNguoiSuDung.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/user.png"))); // NOI18N
+        btnNguoiSuDung.setText("NGƯỜI SỬ DỤNG");
+        btnNguoiSuDung.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton8ActionPerformed(evt);
+                btnNguoiSuDungActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton8);
+        pnlCenterBottom.add(btnNguoiSuDung);
 
-        jButton11.setBackground(new java.awt.Color(204, 204, 204));
-        jButton11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/user.png"))); // NOI18N
-        jButton11.setText("NGƯỜI SỬ DỤNG");
-        jButton11.addActionListener(new java.awt.event.ActionListener() {
+        btnNhaCungCap.setBackground(new java.awt.Color(204, 204, 204));
+        btnNhaCungCap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/supplier.png"))); // NOI18N
+        btnNhaCungCap.setText("NHÀ CUNG CẤP");
+        btnNhaCungCap.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton11ActionPerformed(evt);
+                btnNhaCungCapActionPerformed(evt);
             }
         });
-        pnlCenterBottom.add(jButton11);
-
-        jButton14.setBackground(new java.awt.Color(204, 204, 204));
-        jButton14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/gao/icons/supplier.png"))); // NOI18N
-        jButton14.setText("NHÀ CUNG CẤP");
-        jButton14.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton14ActionPerformed(evt);
-            }
-        });
-        pnlCenterBottom.add(jButton14);
+        pnlCenterBottom.add(btnNhaCungCap);
 
         pnlManager.add(pnlCenterBottom, java.awt.BorderLayout.PAGE_END);
 
@@ -377,8 +386,8 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         //         TODO add your handling code here:
-        this.showHoaDonJDialog(this);
-        this.showSalesJDialog(this);
+//        this.showSalesJDialog(this);
+    this.showHoaDonJDialog(this);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
@@ -391,55 +400,55 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
         this.showChangePasswordJDialog(this);
     }//GEN-LAST:event_jButton7ActionPerformed
 
-    private void jButton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton9ActionPerformed
+    private void btnGaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGaoActionPerformed
         // TODO add your handling code here:
         this.showRiceManagerJDialog(this);
-    }//GEN-LAST:event_jButton9ActionPerformed
+    }//GEN-LAST:event_btnGaoActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnLoaiGaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoaiGaoActionPerformed
         // TODO add your handling code here:
         this.showLoaiGaoManagerJDialog(this);
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnLoaiGaoActionPerformed
 
-    private void jButton15ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton15ActionPerformed
+    private void btnKhachHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKhachHangActionPerformed
         // TODO add your handling code here:
         this.showKhachHangMannageJDialog(this);
-    }//GEN-LAST:event_jButton15ActionPerformed
+    }//GEN-LAST:event_btnKhachHangActionPerformed
 
-    private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
+    private void btnDoanhThuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDoanhThuActionPerformed
         // TODO add your handling code here:
         this.showDoanhThuMannageJDialog(this);
-    }//GEN-LAST:event_jButton10ActionPerformed
+    }//GEN-LAST:event_btnDoanhThuActionPerformed
 
-    private void jButton13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton13ActionPerformed
+    private void btnPhieuNhapHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPhieuNhapHangActionPerformed
         // TODO add your handling code here:
         this.showPhieuNhapMannageJDialog(this);
-    }//GEN-LAST:event_jButton13ActionPerformed
+    }//GEN-LAST:event_btnPhieuNhapHangActionPerformed
 
-    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
-        // TODO add your handling code here:
-        this.showCardManagerJDialog(this);
-    }//GEN-LAST:event_jButton12ActionPerformed
-
-    private void jButton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton8ActionPerformed
+    private void btnPhieuBanHangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPhieuBanHangActionPerformed
         // TODO add your handling code here:
         this.showHoaDonManagerJDialog(this);
-    }//GEN-LAST:event_jButton8ActionPerformed
+    }//GEN-LAST:event_btnPhieuBanHangActionPerformed
 
-    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+    private void btnNguoiSuDungActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNguoiSuDungActionPerformed
         // TODO add your handling code here:
         this.showUserManagerJDialog(this);
-    }//GEN-LAST:event_jButton11ActionPerformed
+    }//GEN-LAST:event_btnNguoiSuDungActionPerformed
 
-    private void jButton14ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton14ActionPerformed
+    private void btnNhaCungCapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNhaCungCapActionPerformed
         // TODO add your handling code here:
         this.showNhaCungCapJDialog(this);
-    }//GEN-LAST:event_jButton14ActionPerformed
+    }//GEN-LAST:event_btnNhaCungCapActionPerformed
 
     private void jButton17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton17ActionPerformed
         // TODO add your handling code here:
         this.showDonHangManagerJDialog(this);
     }//GEN-LAST:event_jButton17ActionPerformed
+
+    private void jButton18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton18ActionPerformed
+        // TODO add your handling code here:
+        dispose();
+    }//GEN-LAST:event_jButton18ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -478,20 +487,19 @@ public class GaoAnLacJFrame extends javax.swing.JFrame implements GaoAnLacContro
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton10;
-    private javax.swing.JButton jButton11;
-    private javax.swing.JButton jButton12;
-    private javax.swing.JButton jButton13;
-    private javax.swing.JButton jButton14;
-    private javax.swing.JButton jButton15;
+    private javax.swing.JButton btnDoanhThu;
+    private javax.swing.JButton btnGao;
+    private javax.swing.JButton btnKhachHang;
+    private javax.swing.JButton btnLoaiGao;
+    private javax.swing.JButton btnNguoiSuDung;
+    private javax.swing.JButton btnNhaCungCap;
+    private javax.swing.JButton btnPhieuBanHang;
+    private javax.swing.JButton btnPhieuNhapHang;
     private javax.swing.JButton jButton17;
     private javax.swing.JButton jButton18;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton5;
     private javax.swing.JButton jButton7;
-    private javax.swing.JButton jButton8;
-    private javax.swing.JButton jButton9;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblFullname;

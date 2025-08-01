@@ -45,6 +45,5 @@ public interface HoaDonDAO extends CrudDAO<HoaDon, Long> {
      */
     List<HoaDon> findByUserAndTimeRange(String username, Date from, Date to);
 
-    public HoaDon findServicingByCardId(int cardId);
     
 }

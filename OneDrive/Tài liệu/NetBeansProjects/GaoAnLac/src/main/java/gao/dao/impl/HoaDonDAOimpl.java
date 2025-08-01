@@ -10,8 +10,8 @@ import java.util.List;
 
 public class HoaDonDAOimpl implements HoaDonDAO {
 
-    private final String createSql = "INSERT INTO HoaDon(Username, ThoiGianVao, ThoiGianRa, TrangThai, CardId) VALUES(?, ?, ?, ?, ?)";
-    private final String updateSql = "UPDATE HoaDon SET Username=?, ThoiGianVao=?, ThoiGianRa=?, TrangThai=?, CardId=? WHERE MaHD=?";
+    private final String createSql = "INSERT INTO HoaDon(Username, ThoiGianVao, ThoiGianRa, TrangThai) VALUES(?,?, ?, ?)";
+    private final String updateSql = "UPDATE HoaDon SET Username=?, ThoiGianVao=?, ThoiGianRa=?, TrangThai=? WHERE MaHD=?";
     private final String deleteByIdSql = "DELETE FROM HoaDon WHERE MaHD=?";
 
     private final String findAllSql = "SELECT * FROM HoaDon";
@@ -29,7 +29,6 @@ public class HoaDonDAOimpl implements HoaDonDAO {
             entity.getThoiGianVao(),
             entity.getThoiGianRa(),
             entity.getTrangThai(),
-            entity.getCardId()
         };
         XJdbc.executeUpdate(createSql, values);
         return XQuery.getSingleBean(HoaDon.class, findLastSql);
@@ -42,7 +41,6 @@ public class HoaDonDAOimpl implements HoaDonDAO {
             entity.getThoiGianVao(),
             entity.getThoiGianRa(),
             entity.getTrangThai(),
-            entity.getCardId(),
             entity.getMaHd()
         };
         XJdbc.executeUpdate(updateSql, values);
@@ -76,7 +74,7 @@ public class HoaDonDAOimpl implements HoaDonDAO {
             newHd.setUsername(username);
             newHd.setThoiGianVao(new Timestamp(System.currentTimeMillis()));
             newHd.setTrangThai(0); // trạng thái đang phục vụ
-            newHd.setCardId(1);    // mặc định hoặc random
+//            newHd.setCardId(1);    // mặc định hoặc random
             hoadon = this.create(newHd);
         }
         return hoadon;
@@ -97,10 +95,5 @@ public class HoaDonDAOimpl implements HoaDonDAO {
         return null; // không dùng
     }
 
-    @Override
-    public HoaDon findServicingByCardId(int cardId) {
-        String sql = "SELECT * FROM HoaDon WHERE TrangThai = 0 AND CardId = ?";
-        return XQuery.getSingleBean(HoaDon.class, sql, cardId);
-    }
 
 }

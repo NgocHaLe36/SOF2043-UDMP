@@ -7,8 +7,7 @@
  * Created: Jul 4, 2025
  */
 -- ==========================================
-CREATE DATABASE QuanLyGao;
-GO
+ 
 USE QuanLyGao;
 GO
 -- ==========================================
@@ -35,6 +34,7 @@ CREATE TABLE LoaiGao (
     MaLoai NVARCHAR PRIMARY KEY,
     TenLoai NVARCHAR(100)
 );
+DROP TABLE LoaiGao
 
 INSERT INTO LoaiGao(MaLoai, TenLoai) VALUES
 (1, N'Gạo Tẻ'),
@@ -47,93 +47,84 @@ INSERT INTO LoaiGao(MaLoai, TenLoai) VALUES
 -- B?ng Gao (10 lo?i)
 -- ==========================================
 CREATE TABLE Gao (
-    MaGao INT PRIMARY KEY,
+    MaGao INT IDENTITY(1000, 1) PRIMARY KEY,
     TenGao NVARCHAR(100),
     XuatXu NVARCHAR(100),
     Gia FLOAT,
     DonViTinh NVARCHAR(20),
     SoLuongTon INT,
-    MaLoai INT FOREIGN KEY REFERENCES LoaiGao(MaLoai)
+    MaLoai NVARCHAR FOREIGN KEY REFERENCES LoaiGao(MaLoai),
+    GiamGia FLOAT -- phần trăm %
 );
 
-INSERT INTO Gao(MaGao, TenGao, XuatXu, Gia, DonViTinh, SoLuongTon, MaLoai) VALUES
-(1, N'G?o ST25', N'Sóc Trăng', 25000, N'Kg', 100, 1),
-(2, N'G?o Hương Lài', N'Đồng Tháp', 18000, N'Kg', 50, 2),
-(3, N'G?o Tám Thơm', N'Hà Nội', 14000, N'Kg', 75, 1),
-(4, N'G?o ST24', N'Sóc Trăng', 24000, N'Kg', 80, 3),
-(5, N'G?o Nàng Hương', N'An Giang', 20000, N'Kg', 60, 2),
-(6, N'G?o L?t Đ?', N'Long An', 30000, N'Kg', 40, 3),
-(7, N'G?o Nh?t', N'Nhật Bản', 50000, N'Kg', 30, 4),
-(8, N'N?p Than', N'Lào Cai', 35000, N'Kg', 20, 5),
-(9, N'G?o Hương Lài ĐB', N'Đồng Tháp', 21000, N'Kg', 90, 2),
-(10,N'G?o Thơm ĐB', N'Tiền Giang', 27000, N'Kg', 70, 3);
-
--- ==========================================
--- B?ng Cards (30 th?)
--- ==========================================
-CREATE TABLE Cards (
-    Id INT PRIMARY KEY,
-    Status INT
-);
-
-INSERT INTO Cards(Id, Status) VALUES
-(1,0),(2,1),(3,2),(4,0),(5,1),(6,2),(7,0),(8,1),(9,2),(10,0),
-(11,1),(12,2),(13,0),(14,1),(15,2),(16,0),(17,1),(18,2),(19,0),(20,1),
-(21,2),(22,0),(23,1),(24,2),(25,0),(26,1),(27,2),(28,0),(29,1),(30,2);
+INSERT INTO Gao( TenGao, XuatXu, Gia, DonViTinh, SoLuongTon, MaLoai, GiamGia) VALUES
+(N'Gạo ST25', N'Sóc Trăng', 25000, N'Kg', 100, 1, 10),        -- Gạo Tẻ
+( N'Gạo Hương Lài', N'Đồng Tháp', 18000, N'Kg', 50, 1, 5),     -- Gạo Tẻ
+( N'Gạo Tám Thơm', N'Hà Nội', 14000, N'Kg', 75, 1, 0.5),       -- Gạo Tẻ
+( N'Gạo ST24', N'Sóc Trăng', 24000, N'Kg', 80, 1, 2),          -- Gạo Tẻ
+( N'Gạo Nàng Hương', N'An Giang', 20000, N'Kg', 60, 2, 1.5),   -- Gạo Nếp
+( N'Gạo Lứt Đỏ', N'Long An', 30000, N'Kg', 40, 3, 3),          -- Gạo Lứt
+( N'Gạo Nhật', N'Nhật Bản', 50000, N'Kg', 30, 4, 7),           -- Gạo Nhật
+( N'Nếp Than', N'Lào Cai', 35000, N'Kg', 20, 5, 0.8),          -- Nếp Than
+( N'Gạo Hương Lài ĐB', N'Đồng Tháp', 21000, N'Kg', 90, 1, 4),  -- Gạo Tẻ
+(N'Gạo Thơm ĐB', N'Tiền Giang', 27000, N'Kg', 70, 1, 2.5);    -- Gạo Tẻ
 
 -- ==========================================
 -- B?ng HoaDon
 -- ==========================================
 CREATE TABLE HoaDon (
-    MaHD INT PRIMARY KEY,
-    Username NVARCHAR(50) FOREIGN KEY REFERENCES Users(Username),
-    ThoiGianVao DATETIME,
-    ThoiGianRa DATETIME,
-    TrangThai INT,
-    CardId INT FOREIGN KEY REFERENCES Cards(Id)
+    MaHD BIGINT NOT NULL IDENTITY(10000, 1), -- tự tăng từ 10000
+    Username NVARCHAR(50) NOT NULL,
+    ThoiGianVao DATETIME NOT NULL,
+    ThoiGianRa DATETIME NULL,
+    TrangThai INT NOT NULL,
+    PRIMARY KEY(MaHD),
+    FOREIGN KEY(Username) REFERENCES Users(Username) ON UPDATE CASCADE,
 );
-
-INSERT INTO HoaDon(MaHD, Username, ThoiGianVao, ThoiGianRa, TrangThai, CardId) VALUES
-(1,'baonpts02017','2025-07-04 10:00:00','2025-07-04 10:30:00',0,1),
-(2,'halnts02076','2025-07-04 11:00:00','2025-07-04 11:45:00',1,2),
-(3,'khoivmts02197','2025-07-04 12:00:00','2025-07-04 12:30:00',2,3),
-(4,'linhnt02067','2025-07-04 13:00:00','2025-07-04 13:20:00',0,4),
-(5,'thaolntts02067','2025-07-04 14:00:00','2025-07-04 14:50:00',1,5),
-(6,'truongpt02067','2025-07-04 15:00:00','2025-07-04 15:30:00',2,6),
-(7,'halnts02076','2025-07-04 16:00:00','2025-07-04 16:25:00',0,7),
-(8,'baonpts02017','2025-07-04 17:00:00','2025-07-04 17:40:00',1,8),
-(9,'linhnt02067','2025-07-04 18:00:00','2025-07-04 18:20:00',2,9),
-(10,'thaolntts02067','2025-07-04 19:00:00','2025-07-04 19:50:00',0,10);
+INSERT INTO HoaDon( Username, ThoiGianVao, ThoiGianRa, TrangThai) VALUES
+('baonpts02017','2025-07-04 10:00:00','2025-07-04 10:30:00',0),
+('halnts02076','2025-07-04 11:00:00','2025-07-04 11:45:00',1),
+('khoivmts02197','2025-07-04 12:00:00','2025-07-04 12:30:00',2),
+('linhnt02067','2025-07-04 13:00:00','2025-07-04 13:20:00',0),
+('thaolntts02067','2025-07-04 14:00:00','2025-07-04 14:50:00',1),
+('truongpt02067','2025-07-04 15:00:00','2025-07-04 15:30:00',2),
+('halnts02076','2025-07-04 16:00:00','2025-07-04 16:25:00',0),
+('baonpts02017','2025-07-04 17:00:00','2025-07-04 17:40:00',1),
+('linhnt02067','2025-07-04 18:00:00','2025-07-04 18:20:00',2),
+('thaolntts02067','2025-07-04 19:00:00','2025-07-04 19:50:00',0);
 
 -- ==========================================
 -- B?ng ChiTietHoaDon
 -- ==========================================
 CREATE TABLE ChiTietHoaDon (
-    MaCT INT PRIMARY KEY,
-    MaHD INT FOREIGN KEY REFERENCES HoaDon(MaHD),
-    MaGao INT FOREIGN KEY REFERENCES Gao(MaGao),
-    DonGia FLOAT,
-    GiamGia FLOAT,
-    SoLuong INT
+    MaCT BIGINT NOT NULL IDENTITY(100000, 1), 
+    MaHD BIGINT NOT NULL,
+    MaGao INT NOT NULL,
+    DonGia FLOAT NOT NULL,
+    GiamGia FLOAT NOT NULL,
+    SoLuong INT NOT NULL,
+    PRIMARY KEY(MaCT),
+    FOREIGN KEY(MaHD) REFERENCES HoaDon(MaHD) ON DELETE CASCADE,
+    FOREIGN KEY(MaGao) REFERENCES Gao(MaGao) ON UPDATE CASCADE
 );
 
-INSERT INTO ChiTietHoaDon(MaCT, MaHD, MaGao, DonGia, GiamGia, SoLuong) VALUES
-(1,1,1,25000,0,2),
-(2,1,2,18000,500,1),
-(3,2,3,14000,0,3),
-(4,3,4,24000,1000,2),
-(5,4,5,20000,0,4),
-(6,5,6,30000,500,1),
-(7,6,7,50000,0,2),
-(8,7,8,35000,1000,3),
-(9,8,9,21000,0,1),
-(10,9,10,27000,500,2);
+INSERT INTO ChiTietHoaDon (MaHD, MaGao, DonGia, GiamGia, SoLuong) VALUES
+(10000, 1000, 25000, 0, 2),
+(10000, 1001, 18000, 500, 1),
+(10001, 1002, 14000, 0, 3),
+(10002, 1003, 24000, 1000, 2),
+(10003, 1004, 20000, 0, 4),
+(10004, 1005, 30000, 500, 1),
+(10005, 1006, 50000, 0, 2),
+(10006, 1007, 35000, 1000, 3),
+(10007, 1008, 21000, 0, 1),
+(10008, 1009, 27000, 500, 2);
 
 -- ==========================================
 -- Tạo bảng KhachHang
 -- ==========================================
 CREATE TABLE KhachHang (
-    MaKH INT PRIMARY KEY,
+    MaKH INT IDENTITY(100, 1) PRIMARY KEY,
     HoTen NVARCHAR(100),
     SoDT VARCHAR(20),
     DiaChi NVARCHAR(200),
@@ -141,46 +132,46 @@ CREATE TABLE KhachHang (
     NgayDangKy DATE
 );
 
-INSERT INTO KhachHang(MaKH, HoTen, SoDT, DiaChi, Email, NgayDangKy) VALUES
-(1, N'Nguyễn Văn An', '0901122334', N'Hà Nội', 'an@gmail.com', '2025-06-01'),
-(2, N'Trần Thị Bình', '0911222333', N'Đà Nẵng', 'binh@gmail.com', '2025-06-05'),
-(3, N'Lê Quốc Cường', '0922333444', N'HCM', 'cuong@gmail.com', '2025-06-10'),
-(4, N'Phạm Thị Dung', '0933444555', N'Hải Phòng', 'dung@gmail.com', '2025-06-12'),
-(5, N'Hồ Văn Em', '0944555666', N'Đắk Lắk', 'em@gmail.com', '2025-06-15'),
-(6, N'Võ Thị Hoa', '0955666777', N'Bình Dương', 'hoa@gmail.com', '2025-06-18'),
-(7, N'Đặng Minh Hùng', '0966777888', N'Cần Thơ', 'hung@gmail.com', '2025-06-20'),
-(8, N'Trương Thanh Ích', '0977888999', N'Lâm Đồng', 'ich@gmail.com', '2025-06-22'),
-(9, N'Ngô Văn Khoa', '0988999000', N'Nghệ An', 'khoa@gmail.com', '2025-06-25'),
-(10, N'Bùi Thị Lan', '0999000111', N'Nam Định', 'lan@gmail.com', '2025-06-28');
+INSERT INTO KhachHang( HoTen, SoDT, DiaChi, Email, NgayDangKy) VALUES
+( N'Nguyễn Văn An', '0901122334', N'Hà Nội', 'an@gmail.com', '2025-06-01'),
+( N'Trần Thị Bình', '0911222333', N'Đà Nẵng', 'binh@gmail.com', '2025-06-05'),
+( N'Lê Quốc Cường', '0922333444', N'HCM', 'cuong@gmail.com', '2025-06-10'),
+( N'Phạm Thị Dung', '0933444555', N'Hải Phòng', 'dung@gmail.com', '2025-06-12'),
+( N'Hồ Văn Em', '0944555666', N'Đắk Lắk', 'em@gmail.com', '2025-06-15'),
+( N'Võ Thị Hoa', '0955666777', N'Bình Dương', 'hoa@gmail.com', '2025-06-18'),
+( N'Đặng Minh Hùng', '0966777888', N'Cần Thơ', 'hung@gmail.com', '2025-06-20'),
+( N'Trương Thanh Ích', '0977888999', N'Lâm Đồng', 'ich@gmail.com', '2025-06-22'),
+( N'Ngô Văn Khoa', '0988999000', N'Nghệ An', 'khoa@gmail.com', '2025-06-25'),
+( N'Bùi Thị Lan', '0999000111', N'Nam Định', 'lan@gmail.com', '2025-06-28');
 
 -- ==========================================
 -- Tạo bảng NhaCungCap
 -- ==========================================
 CREATE TABLE NhaCungCap (
-    MaNCC INT PRIMARY KEY,
+    MaNCC INT IDENTITY(100, 1) PRIMARY KEY,
     TenNCC NVARCHAR(100),
     DiaChi NVARCHAR(200),
     SoDT VARCHAR(20),
     Email VARCHAR(100)
 );
 
-INSERT INTO NhaCungCap(MaNCC, TenNCC, DiaChi, SoDT, Email) VALUES
-(1, N'Cty Gạo Sạch', N'Hà Nội', '0241234567', 'sach@gmail.com'),
-(2, N'Gạo Miền Tây', N'Cần Thơ', '0292388888', 'mt@gmail.com'),
-(3, N'Gạo Miền tây', N'Sóc Trăng', '0292666777', 'al@gmail.com'),
-(4, N'Lúa Vàng', N'Đồng Tháp', '0272444555', 'lv@gmail.com'),
-(5, N'Nhật Bản Import', N'HCM', '0282777333', 'nb@gmail.com'),
-(6, N'VinaGao', N'Long An', '0272777888', 'vg@gmail.com'),
-(7, N'Thanh Thanh', N'Bình Định', '0255666999', 'tt@gmail.com'),
-(8, N'Gạo Sạch Lào Cai', N'Lào Cai', '0214666111', 'lc@gmail.com'),
-(9, N'Gạo Organic', N'Lâm Đồng', '0263333444', 'go@gmail.com'),
-(10, N'Quốc Tế Rice', N'Đà Nẵng', '0236777555', 'qt@gmail.com');
+INSERT INTO NhaCungCap( TenNCC, DiaChi, SoDT, Email) VALUES
+( N'Cty Gạo Sạch', N'Hà Nội', '0241234567', 'sach@gmail.com'),
+( N'Gạo Miền Tây', N'Cần Thơ', '0292388888', 'mt@gmail.com'),
+( N'Gạo Miền tây', N'Sóc Trăng', '0292666777', 'al@gmail.com'),
+( N'Lúa Vàng', N'Đồng Tháp', '0272444555', 'lv@gmail.com'),
+( N'Nhật Bản Import', N'HCM', '0282777333', 'nb@gmail.com'),
+( N'VinaGao', N'Long An', '0272777888', 'vg@gmail.com'),
+( N'Thanh Thanh', N'Bình Định', '0255666999', 'tt@gmail.com'),
+( N'Gạo Sạch Lào Cai', N'Lào Cai', '0214666111', 'lc@gmail.com'),
+( N'Gạo Organic', N'Lâm Đồng', '0263333444', 'go@gmail.com'),
+( N'Quốc Tế Rice', N'Đà Nẵng', '0236777555', 'qt@gmail.com');
 
 -- ==========================================
 -- Tạo bảng PhieuNhap
 -- ==========================================
 CREATE TABLE PhieuNhap (
-    MaPN INT PRIMARY KEY,
+    MaPN INT IDENTITY(100, 1) PRIMARY KEY,
     NgayNhap DATE,
     MaNCC INT FOREIGN KEY REFERENCES NhaCungCap(MaNCC),
     GhiChu NVARCHAR(200),
@@ -188,18 +179,18 @@ CREATE TABLE PhieuNhap (
     SoLuong INT,
     DonGiaNhap FLOAT
 );
-
-INSERT INTO PhieuNhap(MaPN, NgayNhap, MaNCC, GhiChu, MaGao, SoLuong, DonGiaNhap) VALUES
-(1, '2025-06-30', 1, N'Nhập ST25', 1, 200, 23000),
-(2, '2025-07-01', 2, N'Nhập Hương Lài', 2, 150, 17000),
-(3, '2025-07-01', 3, N'Nhập Tám Thơm', 3, 180, 13000),
-(4, '2025-07-02', 4, N'Nhập ST24', 4, 100, 22000),
-(5, '2025-07-02', 5, N'Nhập Nàng Hương', 5, 90, 19000),
-(6, '2025-07-03', 6, N'Nhập Lứt Đỏ', 6, 120, 28000),
-(7, '2025-07-03', 7, N'Nhập Nhật', 7, 70, 48000),
-(8, '2025-07-03', 8, N'Nhập Nếp Than', 8, 60, 33000),
-(9, '2025-07-04', 9, N'Nhập Hương Lài ĐB', 9, 110, 20000),
-(10,'2025-07-04',10,N'Nhập Thơm ĐB', 10, 130, 25000);
+SELECT * FROM NhaCungCap
+INSERT INTO PhieuNhap( NgayNhap, MaNCC, GhiChu, MaGao, SoLuong, DonGiaNhap) VALUES
+( '2025-06-30', 100, N'Nhập ST25', 1000, 200, 23000),
+( '2025-07-01', 101, N'Nhập Hương Lài', 1001, 150, 17000),
+( '2025-07-01', 102, N'Nhập Tám Thơm', 1002, 180, 13000),
+( '2025-07-02', 103, N'Nhập ST24', 1003, 100, 22000),
+( '2025-07-02', 104, N'Nhập Nàng Hương', 1004, 90, 19000),
+( '2025-07-03', 105, N'Nhập Lứt Đỏ', 1005, 120, 28000),
+( '2025-07-03', 106, N'Nhập Nhật', 1006, 70, 48000),
+( '2025-07-03', 107, N'Nhập Nếp Than', 1007, 60, 33000),
+( '2025-07-04', 108, N'Nhập Hương Lài ĐB', 1008, 110, 20000),
+('2025-07-04',109,N'Nhập Thơm ĐB', 1009, 130, 25000);
 
 CREATE TABLE DonHang (
     MaDH INT IDENTITY(1,1) PRIMARY KEY,
@@ -214,6 +205,7 @@ CREATE TABLE DonHang (
 
 INSERT INTO DonHang (TenKH, SDT, DiaChi, NgayDat, MaGao, SoLuong, TrangThai)
 VALUES 
-(N'Lê Văn An', '0912345678', N'B?nh Th?nh, TP.HCM', '2025-07-24', 1, 5, N'Chờ xử lý'),
-(N'Nguyễn Thị Bích', '0987654321', N'Thanh Xuân, Hà N?i', '2025-07-23', 3, 10, N'Đang giao'),
-(N'Phạm Văn Hoa', '0901122334', N'Long An', '2025-07-22', 2, 2, N'Đã giao');
+(N'Lê Văn An', '0912345678', N'Bình Thạnh, TP.HCM', '2025-07-24', 1000, 5, N'Chờ xử lý'),
+(N'Nguyễn Thị Bích', '0987654321', N'Thanh Xuân, Hà N?i', '2025-07-23', 1003, 10, N'Đang giao'),
+(N'Phạm Văn Hoa', '0901122334', N'Long An', '2025-07-22', 1002, 2, N'Đã giao');
+
